@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse access logs into structured JSON report"
+
+[metadata]
+category = "data_processing"
+subcategory = "log_parsing"
+task_objective = ["log_parsing"]
+artifact_type = ["json"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Parses structured web server logs into aggregated JSON metrics"
+solution_explanation = "Reads access log, aggregates IPs and status codes"
+verification_explanation = "Checks correctness of parsed JSON structure"
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
